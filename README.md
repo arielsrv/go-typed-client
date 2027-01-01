@@ -1,6 +1,7 @@
 # go-typed-client
 
 [![CI](https://github.com/arielsrv/go-typed-client/actions/workflows/ci.yml/badge.svg)](https://github.com/arielsrv/go-typed-client/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/arielsrv/go-typed-client/client.svg)](https://pkg.go.dev/github.com/arielsrv/go-typed-client/client)
 
 Cliente HTTP/JSON tipado para Go, construido con los **métodos genéricos** de Go 1.27: el tipo de la respuesta se elige en cada llamada.
 
