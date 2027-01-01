@@ -25,7 +25,7 @@ func run(ctx context.Context, out io.Writer) error {
 	srv := httptest.NewServer(fakeAPI())
 	defer srv.Close()
 
-	c := client.NewClient(srv.URL, client.WithHeader("Authorization", "Bearer demo"))
+	c := client.NewClient(srv.URL, client.WithBearerToken("demo"))
 
 	// GET con tipo de respuesta UserDTO
 	user, err := c.Get[UserDTO](ctx, "/users/1")

@@ -51,6 +51,6 @@ func TestUserNameWithFakeGetter(t *testing.T) {
 	_, err = userName(t.Context(), g, "999")
 	apiErr, ok := errors.AsType[*client.APIError](err)
 	if !ok || apiErr.StatusCode != http.StatusNotFound {
-		t.Fatalf("err = %v, want APIError 404", err)
+		t.Fatalf("err = %v, want APIError %d", err, http.StatusNotFound)
 	}
 }

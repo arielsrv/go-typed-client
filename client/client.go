@@ -10,6 +10,8 @@ import (
 	"maps"
 	"net/http"
 	"time"
+
+	"github.com/arielsrv/go-typed-client/internal/httpx"
 )
 
 const (
@@ -52,9 +54,9 @@ func (c *Client) doInto(ctx context.Context, method, path string, body, out any)
 		return fmt.Errorf("new request: %w", err)
 	}
 	maps.Copy(req.Header, c.headers)
-	req.Header.Set("Accept", "application/json")
+	req.Header.Set(httpx.HeaderAccept, httpx.MIMEApplicationJSON)
 	if body != nil {
-		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set(httpx.HeaderContentType, httpx.MIMEApplicationJSON)
 	}
 
 	resp, err := c.http.Do(req)
@@ -63,7 +65,7 @@ func (c *Client) doInto(ctx context.Context, method, path string, body, out any)
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode < 200 || resp.StatusCode > 299 {
+	if !httpx.IsSuccess(resp.StatusCode) {
 		msg, _ := io.ReadAll(io.LimitReader(resp.Body, maxErrorBody))
 		return &APIError{StatusCode: resp.StatusCode, Body: string(msg)}
 	}

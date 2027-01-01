@@ -3,12 +3,15 @@ package client_test
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/arielsrv/go-typed-client/internal/httpx"
 
 	"github.com/arielsrv/go-typed-client/client"
 )
@@ -31,19 +34,19 @@ func TestGetMethod(t *testing.T) {
 		if r.Method != http.MethodGet || r.URL.Path != "/users/1" {
 			t.Errorf("got %s %s, want GET /users/1", r.Method, r.URL.Path)
 		}
-		if got := r.Header.Get("Authorization"); got != "Bearer x" {
-			t.Errorf("Authorization = %q, want %q", got, "Bearer x")
+		if got, want := r.Header.Get(httpx.HeaderAuthorization), httpx.BearerToken("x"); got != want {
+			t.Errorf("Authorization = %q, want %q", got, want)
 		}
-		if got := r.Header.Get("Accept"); got != "application/json" {
+		if got := r.Header.Get(httpx.HeaderAccept); got != httpx.MIMEApplicationJSON {
 			t.Errorf("Accept = %q", got)
 		}
-		if got := r.Header.Get("Content-Type"); got != "" {
+		if got := r.Header.Get(httpx.HeaderContentType); got != "" {
 			t.Errorf("GET sin body no debería mandar Content-Type, got %q", got)
 		}
 		io.WriteString(w, `{"id":1,"name":"Gopher"}`)
 	})
 
-	c := client.NewClient(srv.URL, client.WithHeader("Authorization", "Bearer x"))
+	c := client.NewClient(srv.URL, client.WithBearerToken("x"))
 	u, err := c.Get[userDTO](t.Context(), "/users/1")
 	if err != nil {
 		t.Fatal(err)
@@ -60,7 +63,7 @@ func TestPost(t *testing.T) {
 		if r.Method != http.MethodPost {
 			t.Errorf("method = %s, want POST", r.Method)
 		}
-		if got := r.Header.Get("Content-Type"); got != "application/json" {
+		if got := r.Header.Get(httpx.HeaderContentType); got != httpx.MIMEApplicationJSON {
 			t.Errorf("Content-Type = %q", got)
 		}
 		var req createReq
@@ -107,7 +110,7 @@ func TestErrors(t *testing.T) {
 		{
 			name:    "status no 2xx",
 			handler: func(w http.ResponseWriter, _ *http.Request) { http.Error(w, "nope", http.StatusNotFound) },
-			wantSub: "api error: status 404: nope",
+			wantSub: fmt.Sprintf("api error: status %d: nope", http.StatusNotFound),
 		},
 		{
 			name:    "JSON inválido",
