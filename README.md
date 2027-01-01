@@ -143,3 +143,7 @@ Herramientas:
 ### CI
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) corre en cada push a `main` y en cada PR: verifica que `go mod tidy` y los mocks generados no dejen cambios, y corre `make check`.
+
+## Licencia
+
+[MIT](LICENSE). El archivo [`.golangci.yml`](.golangci.yml) es de [Marat Reymers](https://github.com/maratori/golangci-lint-config), también bajo licencia MIT.
