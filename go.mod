@@ -1,4 +1,4 @@
-module awesomeProject4
+module github.com/arielsrv/go-typed-client
 
 go 1.27
 

@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"testing"
 
-	"awesomeProject4/client"
+	"github.com/arielsrv/go-typed-client/client"
 )
 
 type userDTO struct {

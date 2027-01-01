@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"awesomeProject4/client"
+	"github.com/arielsrv/go-typed-client/client"
 )
 
 type createReq struct {

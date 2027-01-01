@@ -9,7 +9,7 @@ import (
 	"net/http/httptest"
 	"os"
 
-	"awesomeProject4/client"
+	"github.com/arielsrv/go-typed-client/client"
 )
 
 func main() {

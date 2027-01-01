@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"awesomeProject4/client"
+	"github.com/arielsrv/go-typed-client/client"
 )
 
 func TestUserNameWithMockery(t *testing.T) {

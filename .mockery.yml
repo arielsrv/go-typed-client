@@ -11,6 +11,6 @@ filename: "mocks_test.go"
 pkgname: "{{.SrcPackageName}}_test"
 structname: "Mock{{.InterfaceName}}"
 packages:
-  awesomeProject4/client:
+  github.com/arielsrv/go-typed-client/client:
     interfaces:
       Getter:
