@@ -2,6 +2,7 @@
 .DEFAULT_GOAL := help
 
 COVERAGE_FILE := coverage.out
+MODULE        := $(shell go list -m)
 
 .PHONY: help
 help: ## Muestra esta ayuda
@@ -21,13 +22,21 @@ lint-fix: ## Corre golangci-lint y arregla lo que pueda automáticamente
 	golangci-lint run --fix ./...
 
 .PHONY: test
-test: ## Corre los tests con el detector de carreras
-	go test -race ./...
+test: ## Corre los tests con el detector de carreras y en orden aleatorio
+	go test -race -shuffle=on ./...
 
 .PHONY: cover
 cover: ## Corre los tests y muestra el coverage por función
 	go test -race -coverprofile=$(COVERAGE_FILE) ./client/...
 	go tool cover -func=$(COVERAGE_FILE)
 
+.PHONY: vuln
+vuln: ## Busca vulnerabilidades conocidas en el código y sus dependencias
+	go tool govulncheck ./...
+
+.PHONY: nilaway
+nilaway: ## Busca posibles nil panics
+	go tool nilaway -include-pkgs=$(MODULE) ./...
+
 .PHONY: check
-check: generate lint test ## Regenera, lintea y testea (lo que correría CI)
+check: generate lint test vuln nilaway ## Todo lo que corre CI

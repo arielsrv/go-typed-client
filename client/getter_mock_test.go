@@ -2,6 +2,7 @@ package client_test
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"testing"
 
@@ -43,8 +44,8 @@ func TestUserNameWithMockeryError(t *testing.T) {
 
 	name, err := userName(t.Context(), g, "999")
 
-	var apiErr *client.APIError
-	require.ErrorAs(t, err, &apiErr)
+	apiErr, ok := errors.AsType[*client.APIError](err)
+	require.True(t, ok, "err = %v, want *client.APIError", err)
 	require.Equal(t, http.StatusNotFound, apiErr.StatusCode)
 	require.Empty(t, name)
 }
