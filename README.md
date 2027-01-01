@@ -146,4 +146,4 @@ Herramientas:
 
 ## Licencia
 
-[MIT](LICENSE). El archivo [`.golangci.yml`](.golangci.yml) es de [Marat Reymers](https://github.com/maratori/golangci-lint-config), también bajo licencia MIT.
+[MIT](LICENSE). El archivo [`.golangci.yml`](.golangci.yml) es de [Marat Reimers](https://github.com/maratori/golangci-lint-config), también bajo licencia MIT.
