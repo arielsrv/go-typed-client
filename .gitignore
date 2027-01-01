@@ -1,0 +1,20 @@
+# Binarios
+/awesomeProject4
+*.exe
+*.test
+*.out
+
+# Coverage (make cover)
+coverage.out
+coverage.html
+
+# IDE
+.idea/
+.vscode/
+
+# SO
+.DS_Store
+
+# Entorno local
+.env
+.env.*

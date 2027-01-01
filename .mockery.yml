@@ -1,0 +1,16 @@
+# Config de mockery v3: https://vektra.github.io/mockery/latest/
+# Regenerar con: go generate ./...   (o: go tool mockery)
+all: false
+template: testify
+formatter: goimports
+force-file-write: true
+# El mock va junto a la interfaz, en un _test.go del paquete externo de tests,
+# así no se compila en el binario ni queda exportado en la API del paquete.
+dir: "{{.InterfaceDir}}"
+filename: "mocks_test.go"
+pkgname: "{{.SrcPackageName}}_test"
+structname: "Mock{{.InterfaceName}}"
+packages:
+  awesomeProject4/client:
+    interfaces:
+      Getter:
